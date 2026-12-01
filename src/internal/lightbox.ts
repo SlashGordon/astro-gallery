@@ -18,12 +18,11 @@ export function openLightbox(items: LightboxItem[], startIndex = 0): void {
 
   let index = Math.max(0, Math.min(startIndex, items.length - 1));
 
-  const overlay = document.createElement('div');
+  const overlay = document.createElement('dialog');
   overlay.className = 'asg-lb';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
+  overlay.setAttribute('aria-label', 'Image preview');
   overlay.innerHTML = `
-    <button class="asg-lb__close" type="button" aria-label="Close">&times;</button>
+    <button class="asg-lb__close" type="button" aria-label="Close" autofocus>&times;</button>
     <button class="asg-lb__nav asg-lb__nav--prev" type="button" aria-label="Previous">&#8249;</button>
     <figure class="asg-lb__stage">
       <img class="asg-lb__img" alt="" />
@@ -58,16 +57,14 @@ export function openLightbox(items: LightboxItem[], startIndex = 0): void {
   }
 
   function onKey(e: KeyboardEvent): void {
-    if (e.key === 'Escape') destroy();
-    else if (e.key === 'ArrowLeft' && multi) go(-1);
+    if (e.key === 'ArrowLeft' && multi) go(-1);
     else if (e.key === 'ArrowRight' && multi) go(1);
   }
 
   function destroy(): void {
-    document.removeEventListener('keydown', onKey);
+    overlay.close();
     overlay.remove();
-    document.documentElement.style.removeProperty('overflow');
-    active = null;
+    if (active?.destroy === destroy) active = null;
   }
 
   overlay.addEventListener('click', (e) => {
@@ -75,11 +72,12 @@ export function openLightbox(items: LightboxItem[], startIndex = 0): void {
   });
   prevBtn.addEventListener('click', () => go(-1));
   nextBtn.addEventListener('click', () => go(1));
-  document.addEventListener('keydown', onKey);
+  overlay.addEventListener('keydown', onKey);
+  overlay.addEventListener('close', destroy, { once: true });
 
-  document.documentElement.style.overflow = 'hidden';
   document.body.appendChild(overlay);
   render();
+  overlay.showModal();
   active = { destroy };
 }
 
@@ -103,6 +101,8 @@ export function mountLightboxes(root: ParentNode = document): void {
     triggers.forEach((el, i) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
+        // Pointer activation does not focus links in every browser.
+        el.focus({ preventScroll: true });
         openLightbox(items, i);
       });
     });
