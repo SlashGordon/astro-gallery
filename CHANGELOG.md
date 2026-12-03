@@ -15,7 +15,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Hide lightbox navigation arrows when the gallery contains one image.
+- Move keyboard focus into the lightbox on open and restore it on close.
 
 ## [1.5.0](https://github.com/SlashGordon/astro-gallery/compare/v1.4.0...v1.5.0) (2026-10-20)
 

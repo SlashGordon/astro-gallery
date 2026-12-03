@@ -998,13 +998,29 @@
 .asg-lb {
   position: fixed;
   inset: 0;
-  z-index: 9999;
-  display: flex;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
   align-items: center;
   justify-content: center;
   padding: clamp(1rem, 4vw, 3rem);
   background: var(--asg-lightbox-bg);
+}
+
+.asg-lb[open] {
+  display: flex;
+  overflow: auto;
+  overscroll-behavior: contain;
   animation: asg-fade 150ms ease;
+}
+
+.asg-lb::backdrop {
+  background: transparent;
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
 @keyframes asg-fade {
