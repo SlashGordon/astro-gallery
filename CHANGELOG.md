@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.2](https://github.com/SlashGordon/astro-gallery/compare/v1.5.1...v1.5.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* manage keyboard focus in the lightbox ([61e04ca](https://github.com/SlashGordon/astro-gallery/commit/61e04ca5bceb9f004b6cc2b973c28b0638dd5097))
+
 ## [1.5.1](https://github.com/SlashGordon/astro-gallery/compare/v1.5.0...v1.5.1) (2026-12-03)
 
 
