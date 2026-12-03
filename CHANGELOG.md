@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.5.1](https://github.com/SlashGordon/astro-gallery/compare/v1.5.0...v1.5.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* hide lightbox arrows for single images ([336a441](https://github.com/SlashGordon/astro-gallery/commit/336a44169ec3536cc747ee5d1fbc1829e6620366))
+
 ## [Unreleased]
 
 ### Fixed
