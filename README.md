@@ -862,6 +862,8 @@ gallery({
     language: 'en',
     cachePath: '.cache/astro-gallery/geocode.json',
     minRequestIntervalMs: 1200,
+    attribution:
+      'Place names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)',
   },
 });
 ```
@@ -876,6 +878,17 @@ time using [Nominatim](https://nominatim.org/). Results are written to
 the network. Nominatim's [usage policy](https://operations.osmfoundation.org/policies/nominatim/)
 asks for a real `User-Agent` and ≤ 1 request/second; the defaults respect this,
 but set your own `userAgent`. To disable geocoding entirely: `geocode: { enabled: false }`.
+
+Nominatim returns OpenStreetMap data, which is licensed under the
+[Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). The
+ODbL requires a visible credit wherever the place names appear. `ImageTimeline`,
+`MapGallery`, `SlideshowGallery` and `EditorialGallery` therefore render
+`geocode.attribution` below themselves whenever they show at least one geocoded
+place: "Place names © OpenStreetMap contributors (ODbL)", linked to
+[openstreetmap.org/copyright](https://www.openstreetmap.org/copyright). The option
+takes HTML and a per-locale dictionary. If `endpoint` points at a geocoder with
+other data, set the credit that data needs. Set `attribution: ''` only when your
+page already credits OpenStreetMap elsewhere, for example in the footer.
 
 ### Multi-language text
 

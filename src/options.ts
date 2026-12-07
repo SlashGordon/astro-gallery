@@ -67,6 +67,14 @@ export interface GeocodeOptions {
   cachePath?: string;
   /** Minimum spacing between requests in ms (Nominatim asks for >= 1000). */
   minRequestIntervalMs?: number;
+  /**
+   * Credit line under every component that shows reverse-geocoded place names.
+   * HTML is allowed. String or a per-locale dictionary. The default credits
+   * OpenStreetMap, whose data Nominatim returns under the ODbL. Change it when
+   * `endpoint` uses another data source; set `""` only when the page credits
+   * OpenStreetMap elsewhere.
+   */
+  attribution?: MaybeLocalized;
 }
 
 export interface GalleryUserOptions {
@@ -131,6 +139,9 @@ export interface GalleryConfig {
   geocode: Required<GeocodeOptions>;
 }
 
+const DEFAULT_GEOCODE_ATTRIBUTION =
+  'Place names © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL)';
+
 const DEFAULT_CONSENT_TEXT =
   'Loading the map requests map tiles from an external provider. Your IP address ' +
   'is transmitted to that provider in the process.';
@@ -168,6 +179,7 @@ export const DEFAULT_CONFIG: GalleryConfig = {
     language: 'en',
     cachePath: '.cache/astro-gallery/geocode.json',
     minRequestIntervalMs: 1200,
+    attribution: DEFAULT_GEOCODE_ATTRIBUTION,
   },
 };
 

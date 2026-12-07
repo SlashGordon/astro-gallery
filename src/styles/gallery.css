@@ -2654,3 +2654,20 @@
     transition: none;
   }
 }
+
+/* ------------------------------------------------- Place-name attribution -- */
+
+.asg-geo-attribution {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--asg-text-muted);
+}
+
+.asg-geo-attribution a {
+  color: inherit;
+}
+
+/* The map keeps its 2rem bottom margin below the credit instead. */
+.asg-map + .asg-geo-attribution {
+  margin: -1.5rem 0 2rem;
+}

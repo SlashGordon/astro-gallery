@@ -6,6 +6,7 @@ import { resolveAlt } from '../internal/alt.js';
 import { readPhotoMeta } from '../internal/exif.js';
 import { fixedImage } from '../internal/images.js';
 import { createGeocoder } from '../internal/geocode.js';
+import GeocodeAttribution from './GeocodeAttribution.astro';
 import { basename, resolveFolder, selectFolderEntries, toAbsolute } from '../internal/paths.js';
 import { imageGalleryJsonLd, type LdImage } from '../internal/structured-data.js';
 import { withApiKey } from '../internal/tiles.js';
@@ -247,6 +248,7 @@ const jsonLd =
         </div>
       )}
     </div>
+    <GeocodeAttribution show={markers.some((m) => m.location)} locale={locale} />
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </>
 )}

@@ -1,0 +1,20 @@
+---
+/**
+ * Credit for reverse-geocoded place names (`geocode.attribution`), rendered under
+ * a component that shows at least one of them. Internal: not exported from
+ * `astro-gallery/components`.
+ */
+import config from 'virtual:astro-gallery/config';
+import { pickText } from '../internal/i18n.js';
+
+interface Props {
+  /** Whether the component rendered at least one geocoded place name. */
+  show: boolean;
+  locale: string;
+}
+
+const { show, locale } = Astro.props;
+const html = show ? pickText(config.geocode.attribution, locale) : '';
+---
+
+{html && <p class="asg-geo-attribution" set:html={html} />}

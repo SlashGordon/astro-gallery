@@ -14,6 +14,7 @@ import { resolveAlt } from '../internal/alt.js';
 import { readPhotoMeta } from '../internal/exif.js';
 import { fixedImage, responsiveImage } from '../internal/images.js';
 import { createGeocoder } from '../internal/geocode.js';
+import GeocodeAttribution from './GeocodeAttribution.astro';
 import { basename, resolveFolder, selectFolderEntries, toAbsolute } from '../internal/paths.js';
 import { imageGalleryJsonLd, type LdImage } from '../internal/structured-data.js';
 import { pickText, type MaybeLocalized } from '../internal/i18n.js';
@@ -319,6 +320,7 @@ const jsonLd =
         </li>
       ))}
     </ul>
+    <GeocodeAttribution show={items.some((it) => it.location)} locale={locale} />
     {jsonLd && <script type="application/ld+json" is:inline set:html={jsonLd} />}
   </>
 )}

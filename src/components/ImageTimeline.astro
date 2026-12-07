@@ -6,6 +6,7 @@ import { resolveAlt } from '../internal/alt.js';
 import { readPhotoMeta } from '../internal/exif.js';
 import { fixedImage } from '../internal/images.js';
 import { createGeocoder } from '../internal/geocode.js';
+import GeocodeAttribution from './GeocodeAttribution.astro';
 import { basename, resolveFolder, selectFolderEntries, toAbsolute } from '../internal/paths.js';
 import { groupByDate, type TimelineGroup, type TimelinePhoto } from '../internal/timeline.js';
 import { pickText, type MaybeLocalized } from '../internal/i18n.js';
@@ -227,6 +228,7 @@ const label = album ? `${album} timeline` : 'Photo timeline';
         <span>{scrollHint}</span>
       </p>
     )}
+    <GeocodeAttribution show={groups.some((g) => g.location)} locale={locale} />
   </section>
 )}
 
