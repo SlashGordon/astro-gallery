@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres
 to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0](https://github.com/SlashGordon/astro-gallery/compare/v1.5.2...v1.6.0) (2026-12-07)
+
+
+### Features
+
+* credit OpenStreetMap under reverse-geocoded place names ([818ff88](https://github.com/SlashGordon/astro-gallery/commit/818ff8874cee2c7d3dcca26cb73c7b0860f13f4e))
+
 ## [1.5.2](https://github.com/SlashGordon/astro-gallery/compare/v1.5.1...v1.5.2) (2026-12-03)
 
 
